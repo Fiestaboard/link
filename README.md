@@ -106,8 +106,9 @@ Store addresses live in one file, [`src/config.ts`](src/config.ts).
 - **App Store: placeholder (`REPLACE_ME`).** The iOS app isn't published yet. Until the address
   is filled in, the button reads "App Store: coming soon" and links nowhere. Get the listing
   address from App Store Connect › your app › App Information › "View on App Store".
-- **Google Play:** built from the Android `applicationId`, `com.fiestaboard.android`. It works
-  once the app is published.
+- **Google Play: placeholder (`REPLACE_ME`).** The Android app isn't published yet, so its button
+  reads "Google Play: coming soon". Once the listing is live, replace `REPLACE_ME` with the
+  Android `applicationId`, `com.fiestaboard.android`.
 
 ## How it is built
 

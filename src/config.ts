@@ -1,19 +1,19 @@
 /**
  * Store listings for the FiestaBoard phone apps. The ONLY place they live.
  *
- * REPLACE_ME: neither app is published yet, so the App Store address is a
- * placeholder. While a URL still contains "REPLACE_ME", its button shows as
- * "coming soon" and links nowhere. When the app is live, paste the listing's
- * address from App Store Connect › App Information › "View on App Store"
- * (https://apps.apple.com/app/id<number>).
- *
- * The Google Play address is built from the Android app's applicationId
- * (com.fiestaboard.android, app/build.gradle.kts). It works once the app is
- * published on Play.
+ * REPLACE_ME: neither app is published yet, so both addresses are
+ * placeholders. While a URL still contains "REPLACE_ME", its button shows as
+ * "coming soon" and links nowhere. When an app is live, paste its listing's
+ * address:
+ * - App Store: App Store Connect › App Information › "View on App Store"
+ *   (https://apps.apple.com/app/id<number>).
+ * - Google Play: https://play.google.com/store/apps/details?id=<applicationId>,
+ *   where the Android app's applicationId is com.fiestaboard.android
+ *   (app/build.gradle.kts).
  */
 export const STORES = {
   appStore: "https://apps.apple.com/app/idREPLACE_ME",
-  googlePlay: "https://play.google.com/store/apps/details?id=com.fiestaboard.android",
+  googlePlay: "https://play.google.com/store/apps/details?id=REPLACE_ME",
 } as const;
 
 /** Whether a store address is a real listing rather than a placeholder. */

@@ -10,10 +10,7 @@ import { test } from "node:test";
 
 import { renderLink } from "../dist-render/render.js";
 
-const STORE_AND_REPO = new Set([
-  "https://play.google.com/store/apps/details?id=com.fiestaboard.android",
-  "https://github.com/Fiestaboard/link#readme",
-]);
+const STORE_AND_REPO = new Set(["https://github.com/Fiestaboard/link#readme"]);
 const PAIR_CODE = "fb_pair_Zx9-Qw_3vLm8PpRtYuIoKjHg";
 const enc = encodeURIComponent;
 
@@ -128,4 +125,16 @@ test("activate warns against approving a code someone else sent (RFC 8628 §5.4)
 
 test("copy follows the canon: no 'server'", () => {
   for (const [path, hash] of EXPECTED) assert.doesNotMatch(text(renderLink(path, hash)), /\bserver\b/i);
+});
+
+// ---------------------------------------------------------------- unpublished stores
+
+test("a store without a live listing says coming soon and links nowhere", () => {
+  const html = renderLink("pair", `#hub=${enc("http://192.168.1.50:4420")}&code=${PAIR_CODE}`);
+  assert.match(text(html), /App Store: coming soon/);
+  assert.match(text(html), /Google Play: coming soon/);
+  assert.deepEqual(
+    hrefs(html).filter((href) => /apps\.apple\.com|play\.google\.com/.test(href)),
+    [],
+  );
 });
